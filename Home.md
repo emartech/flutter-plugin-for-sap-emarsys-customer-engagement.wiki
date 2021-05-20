@@ -1,2 +1,184 @@
-Contents:
+## Contents
+- [What is the EmarsysSDK](#what-is-the-emarsyssdk)
+- [The EmarsysSDK Flutter Plugin](#the-emarsys-sdk-flutter-wrapper)
+- [1. First steps](#1-first-steps)
+- [1.1 Install EmarsysSDK](#11-install-emarsyssdk)
+- [1.2 Setup EmarsysSDK](#12-setup-emarsyssdk)
+- [1.3 setContact](#13-setcontact)
+- [2 Push](#13-setcontact)
+- [2.1 pushSendingEnabled](#21-pushsendingenabled)
+- [2.2 pushEventStream](#22-pusheventstream)
+- [2.3 silentPushEventStream](#23-silentpusheventstream)
+- [3 Config](#3-config)
+- [3.1 applicationCode](#31-applicationcode)
+- [3.2 contactFieldId](#32-contactfieldid)
+- [3.3 hardwareId](#33-hardwareid)
+- [3.4 languageCode](#34-languagecode)
+- [3.5 notificationSettings](#35-notificationsettings)
+- [3.6 sdkVersion](#36-sdkversion)
+- [3.7 flutterPluginVersion](#37-flutterpluginversion)
 
+> __`Note`__
+> 
+> This product is under development and currently it doesn't support all of the native EmarsysSDK features. 
+
+## What is the EmarsysSDK
+The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
+
+## The EmarsysSDK Flutter Plugin
+> __`Note`__
+>
+> The currently supported platforms are iOS and Android.
+
+The EmarsysSDK Flutter Plugin is the official plugin to help integrate Emarsys in to your Flutter application.
+
+On this page we won't go into details about how the SDK works, and what the supported features can be used for.
+
+For more detailed information about the different features please visit the [iOS(https://github.com/emartech/ios-emarsys-sdk/wiki)] or the [Android(https://github.com/emartech/android-emarsys-sdk/wiki)]
+
+## 1. First steps
+To 
+### 1.1 Install EmarsysSDK
+To make available the EmarsysSDK for your project, you have to open the project's `pubspec.yaml` file and add this line into the dependencies section:
+```yml
+dependencies:
+  emarsys_sdk: ^0.1.0
+```
+After our SDK as dependency has been added to the `pubspec.yaml` you have to call `pub get` in terminal to download the library.
+
+### 1.2 Setup EmarsysSDK
+To make the SDK usable in your project, you have to do few initial step in the native part.
+#### Android
+Open the `AndroidManifest.xml` and add the following part in the `application` section.
+```xml
+<service android:name="com.emarsys.emarsys_sdk.EmarsysMessagingService">
+    <intent-filter>
+        <action android:name="com.google.firebase.MESSAGING_EVENT" />
+    </intent-filter>
+</service>
+```
+#### iOS
+You have to extend your `AppDelegate` from our `EmarsysAppDelegate` class to make the SDK usable and add this code part `GeneratedPluginRegistrant.register(with: self)` to the first line of your `didFinishLaunchingWithOptions` method. So without any further modifications your whole class should look like this:
+```swift
+import UIKit
+import Flutter
+import emarsys_sdk
+
+@UIApplicationMain
+@objc class AppDelegate: EmarsysAppDelegate {
+    
+    override func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+        GeneratedPluginRegistrant.register(with: self)
+        return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+    }
+}
+```
+#### Flutter
+To be able to use the SDK in your project's `main.dart` class in the `main` method after the `WidgetsFlutterBinding.ensureInitialized();` line you have to setup the EmarsysSDK with config.
+
+``` dart
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  Emarsys.setup(
+      EmarsysConfig(<contactFieldId: int>, <applicationCode: String>));
+
+  runApp(MyApp());
+}
+```
+
+### 1.3 setContact
+After application setup is finished, you can use setContact method to identify the user with contactFieldValue.
+``` dart
+Emarsys.setContact(<contactFieldValue: String>);
+```
+
+### 1.4 clearContact
+When the user signs out, the `clearContact` method should be used:
+> __`Note`__
+>
+> No need to call `clearContact` every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
+``` dart
+Emarsys.clearContact();
+```
+
+## Push
+### 2.1 pushSendingEnabled
+> __`Note`__
+>
+> By default the EmarsysSDK plugin will set `pushSendingEnabled` to `true`, to ensure that the application will be able to receive remote notifications.
+
+
+
+```dart
+Emarsys.push.pushSendingEnabled(true);
+```
+
+### 2.2 pushEventStream
+Unlike the native EmarsysSDK, you can't register `eventHandlers`, but can react to event by subscribing to `event streams`
+
+```dart
+Emarsys.push.pushEventStream.listen((event) {
+    print(event.name);
+    print(event.payload);
+});
+```
+### 2.3 silentPushEventStream
+Unlike the native EmarsysSDK, you can't register `eventHandlers`, but can react to event by subscribing to `event streams`
+
+```dart
+Emarsys.push.silentPushEventStream.listen((event) {
+    print(event.name);
+    print(event.payload);
+});
+```
+
+## 3. Config
+Config can be used to access information about the values set in the EmarsysSDK.
+
+### 3.1 applicationCode
+Provides what is the actual `applicationCode` set in the SDK.
+```dart
+Emarsys.config.applicationCode();
+```
+
+### 3.2 contactFieldId
+Provides what is the actual `contactFieldId` set in the SDK.
+```dart
+Emarsys.config.contactFieldId();
+```
+### 3.3 hardwareId
+Provides what is the actual `hardwareId` set in the SDK.
+```dart
+Emarsys.config.hardwareId();
+```
+### 3.4 languageCode
+Provides what is the actual `languageCode` set in the SDK.
+```dart
+Emarsys.config.languageCode();
+```
+### 3.5 notificationSettings
+Provides what is the actual `notificationSettings` set in the SDK.
+
+This method will return with a `NotificationSettings` object, which contains the current notification settings, based on which platform your application runs at the moment.
+```dart
+Emarsys.config.notificationSettings();
+```
+### 3.6 sdkVersion
+> __`Note`__
+> 
+> This isn't the Flutter plugin version
+
+Provides what is the actual native `sdkVersion` set in the SDK.
+```dart
+Emarsys.config.sdkVersion();
+```
+
+### 3.7 flutterPluginVersion
+> __`Note`__
+> 
+> This isn't the native EmarsysSDK version
+
+Provides what is the actual `flutterPluginVersion` set in the SDK.
+```dart
+Emarsys.config.flutterPluginVersion();
+```
