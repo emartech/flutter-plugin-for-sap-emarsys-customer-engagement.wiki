@@ -2,21 +2,21 @@
 - [What is the EmarsysSDK](#what-is-the-emarsyssdk)
 - [The EmarsysSDK Flutter Plugin](#the-emarsys-sdk-flutter-wrapper)
 - [1. First steps](#1-first-steps)
-- [1.1 Install EmarsysSDK](#11-install-emarsyssdk)
-- [1.2 Setup EmarsysSDK](#12-setup-emarsyssdk)
-- [1.3 setContact](#13-setcontact)
+    - [1.1 Install EmarsysSDK](#11-install-emarsyssdk)
+    - [1.2 Setup EmarsysSDK](#12-setup-emarsyssdk)
+    - [1.3 setContact](#13-setcontact)
 - [2 Push](#13-setcontact)
-- [2.1 pushSendingEnabled](#21-pushsendingenabled)
-- [2.2 pushEventStream](#22-pusheventstream)
-- [2.3 silentPushEventStream](#23-silentpusheventstream)
+    - [2.1 pushSendingEnabled](#21-pushsendingenabled)
+    - [2.2 pushEventStream](#22-pusheventstream)
+    - [2.3 silentPushEventStream](#23-silentpusheventstream)
 - [3 Config](#3-config)
-- [3.1 applicationCode](#31-applicationcode)
-- [3.2 contactFieldId](#32-contactfieldid)
-- [3.3 hardwareId](#33-hardwareid)
-- [3.4 languageCode](#34-languagecode)
-- [3.5 notificationSettings](#35-notificationsettings)
-- [3.6 sdkVersion](#36-sdkversion)
-- [3.7 flutterPluginVersion](#37-flutterpluginversion)
+    - [3.1 applicationCode](#31-applicationcode)
+    - [3.2 contactFieldId](#32-contactfieldid)
+    - [3.3 hardwareId](#33-hardwareid)
+    - [3.4 languageCode](#34-languagecode)
+    - [3.5 notificationSettings](#35-notificationsettings)
+    - [3.6 sdkVersion](#36-sdkversion)
+    - [3.7 flutterPluginVersion](#37-flutterpluginversion)
 
 > __`Note`__
 > 
@@ -34,10 +34,10 @@ The EmarsysSDK Flutter Plugin is the official plugin to help integrate Emarsys i
 
 On this page we won't go into details about how the SDK works, and what the supported features can be used for.
 
-For more detailed information about the different features please visit the [iOS(https://github.com/emartech/ios-emarsys-sdk/wiki)] or the [Android(https://github.com/emartech/android-emarsys-sdk/wiki)]
+For more detailed information about the different features please visit the [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android](https://github.com/emartech/android-emarsys-sdk/wiki)
 
 ## 1. First steps
-To 
+
 ### 1.1 Install EmarsysSDK
 To make available the EmarsysSDK for your project, you have to open the project's `pubspec.yaml` file and add this line into the dependencies section:
 ```yml
