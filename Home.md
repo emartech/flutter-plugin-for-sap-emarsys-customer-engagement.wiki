@@ -17,6 +17,7 @@
     - [3.5 notificationSettings](#35-notificationsettings)
     - [3.6 sdkVersion](#36-sdkversion)
     - [3.7 flutterPluginVersion](#37-flutterpluginversion)
+- [4 Data flows in the plugin](#4-Data-flows-in-the-plugin)
 
 > __`Note`__
 > 
@@ -185,4 +186,4 @@ Emarsys.config.flutterPluginVersion();
 
 ### 4. Data flows in the plugin
 Using this Flutter plugin means that the automated tracking of the respective Android and iOS Emarsys SDK features will also be active. Details of this are documented for [Android](https://github.com/emartech/android-emarsys-sdk/wiki/Data-flows-in-the-SDK) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki/Data-flows-in-the-SDK).
-In addition to the above when the Flutter application is started the plugin will submit an Emarsys custom event reporting about the use of the plugin itself. 
+In addition when the `Emarsys.setup` method is called, the Flutter plugin will submit an Emarsys custom event reporting that the setup was called from Flutter. 
