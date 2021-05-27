@@ -21,7 +21,7 @@
 
 > __`Note`__
 > 
-> This product is under development and currently it doesn't support all of the native Emarsys SDK features. At the moment it is capable of setting up the Emarsys SDK, handling push messages and supports the interface for getting the current configuration. If you'd like to use this plugin please start by contacting your Emarsys CSM. 
+> This product is under development and currently it doesn't support all of the native Emarsys SDK features. At the moment it is capable of setting up the Emarsys SDK, handling push messages and supports the interface for getting the current configuration. If you'd like to use this plugin, please start by contacting your Emarsys CSM. 
 
 ## What is the Emarsys SDK
 The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
@@ -31,26 +31,26 @@ The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightf
 >
 > The currently supported platforms are iOS and Android.
 
-The Emarsys SDK Flutter Plugin is the official plugin to help integrate Emarsys in to your Flutter application.
+The Emarsys SDK Flutter Plugin is the official plugin to help integrate Emarsys into your Flutter application.
 
 On this page we won't go into details about how the SDK works, and what the supported features can be used for.
 
-For more detailed information about the different features please visit the [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android](https://github.com/emartech/android-emarsys-sdk/wiki) SDK documentation.
+For more detailed information about the different features, please visit the documentation for [iOS SDK](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android SDK](https://github.com/emartech/android-emarsys-sdk/wiki).
 
 ## 1. First steps
 
-### 1.1 Install Emarsys SDK
+### 1.1 Install the Emarsys SDK
 To make available the Emarsys SDK for your project, you have to open the project's `pubspec.yaml` file and add this line into the dependencies section:
 ```yml
 dependencies:
   emarsys_sdk: ^0.1.0
 ```
-After our SDK as dependency has been added to the `pubspec.yaml` you have to call `pub get` in terminal to download the library.
+After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `pub get` in terminal to download the library.
 
-### 1.2 Setup Emarsys SDK
-To make the SDK usable in your project, you have to do few initial step in the native part.
+### 1.2 Setup the Emarsys SDK
+To make the SDK usable in your project, you have to do a few initial steps in the native part.
 #### Android
-Open the `AndroidManifest.xml` and add the following part in the `application` section.
+Open the `AndroidManifest.xml` and add the following part in the `application` section:
 ```xml
 <service android:name="com.emarsys.emarsys_sdk.EmarsysMessagingService">
     <intent-filter>
@@ -59,7 +59,7 @@ Open the `AndroidManifest.xml` and add the following part in the `application` s
 </service>
 ```
 #### iOS
-You have to extend your `AppDelegate` from our `EmarsysAppDelegate` class to make the SDK usable and add this code part `GeneratedPluginRegistrant.register(with: self)` to the first line of your `didFinishLaunchingWithOptions` method. So without any further modifications your whole class should look like this:
+You have to extend your `AppDelegate` from our `EmarsysAppDelegate` class to make the SDK usable and add this code part: GeneratedPluginRegistrant.register(with: self)` to the first line of your `didFinishLaunchingWithOptions` method. So without any further modifications, your whole class should look like this:
 ```swift
 import UIKit
 import Flutter
@@ -75,7 +75,7 @@ import emarsys_sdk
 }
 ```
 #### Flutter
-To be able to use the SDK in your project's `main.dart` class in the `main` method after the `WidgetsFlutterBinding.ensureInitialized();` line you have to setup the Emarsys SDK with config.
+To be able to use the SDK in your project's `main.dart` class, in the `main` method after the `WidgetsFlutterBinding.ensureInitialized();` line you have to setup the Emarsys SDK with config:
 
 ``` dart
 void main() {
@@ -88,7 +88,7 @@ void main() {
 ```
 
 ### 1.3 setContact
-After application setup is finished, you can use setContact method to identify the user with contactFieldValue.
+After application setup is finished, you can use `setContact` method to identify the user with `contactFieldValue`.
 ``` dart
 Emarsys.setContact(<contactFieldValue: String>);
 ```
@@ -115,7 +115,7 @@ Emarsys.push.pushSendingEnabled(true);
 ```
 
 ### 2.2 pushEventStream
-Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`
+Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`:
 
 ```dart
 Emarsys.push.pushEventStream.listen((event) {
@@ -124,7 +124,7 @@ Emarsys.push.pushEventStream.listen((event) {
 });
 ```
 ### 2.3 silentPushEventStream
-Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`
+Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`:
 
 ```dart
 Emarsys.push.silentPushEventStream.listen((event) {
@@ -167,7 +167,7 @@ Emarsys.config.notificationSettings();
 ### 3.6 sdkVersion
 > __`Note`__
 > 
-> This isn't the Flutter plugin version
+> This isn't the Flutter plugin version.
 
 Provides what is the actual native `sdkVersion` set in the SDK.
 ```dart
@@ -177,7 +177,7 @@ Emarsys.config.sdkVersion();
 ### 3.7 flutterPluginVersion
 > __`Note`__
 > 
-> This isn't the native Emarsys SDK version
+> This isn't the native Emarsys SDK version.
 
 Provides what is the actual `flutterPluginVersion`.
 ```dart
@@ -186,4 +186,4 @@ Emarsys.config.flutterPluginVersion();
 
 ### 4. Data flows in the plugin
 Using this Flutter plugin means that the automated tracking of the respective Android and iOS Emarsys SDK features will also be active. Details of this are documented for [Android](https://github.com/emartech/android-emarsys-sdk/wiki/Data-flows-in-the-SDK) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki/Data-flows-in-the-SDK).
-In addition when the `Emarsys.setup` method is called, the Flutter plugin will submit an Emarsys custom event reporting that the setup was called from Flutter. 
+In addition when the `Emarsys.setup` method is called, the Flutter plugin will submit an Emarsys custom event reporting that the setup was called from Flutter.
