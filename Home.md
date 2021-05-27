@@ -1,6 +1,6 @@
 ## Contents
 - [What is the Emarsys SDK](#what-is-the-emarsyssdk)
-- [The EmarsysSDK Flutter Plugin](#the-emarsys-sdk-flutter-wrapper)
+- [The Emarsys SDK Flutter Plugin](#the-emarsys-sdk-flutter-wrapper)
 - [1. First steps](#1-first-steps)
     - [1.1 Install EmarsysSDK](#11-install-emarsyssdk)
     - [1.2 Setup EmarsysSDK](#12-setup-emarsyssdk)
