@@ -114,7 +114,7 @@ Emarsys.push.pushSendingEnabled(true);
 ```
 
 ### 2.2 pushEventStream
-Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to event by subscribing to `event streams`
+Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`
 
 ```dart
 Emarsys.push.pushEventStream.listen((event) {
