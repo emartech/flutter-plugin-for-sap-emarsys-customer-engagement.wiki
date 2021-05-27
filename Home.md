@@ -34,7 +34,7 @@ The Emarsys SDK Flutter Plugin is the official plugin to help integrate Emarsys 
 
 On this page we won't go into details about how the SDK works, and what the supported features can be used for.
 
-For more detailed information about the different features please visit the [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android](https://github.com/emartech/android-emarsys-sdk/wiki)
+For more detailed information about the different features please visit the [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android](https://github.com/emartech/android-emarsys-sdk/wiki) SDK documentation.
 
 ## 1. First steps
 
