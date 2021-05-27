@@ -20,7 +20,7 @@
 
 > __`Note`__
 > 
-> This product is under development and currently it doesn't support all of the native EmarsysSDK features. At the moment it is capable of setting up the Emarsys SDK and handle push messages. If you'd like to use this plugin please start by contacting your Emarsys CSM. 
+> This product is under development and currently it doesn't support all of the native EmarsysSDK features. At the moment it is capable of setting up the Emarsys SDK, handling push messages and supports the interface for getting the current configuration. If you'd like to use this plugin please start by contacting your Emarsys CSM. 
 
 ## What is the Emarsys SDK
 The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
