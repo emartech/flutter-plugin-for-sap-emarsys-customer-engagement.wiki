@@ -178,7 +178,12 @@ Emarsys.config.sdkVersion();
 > 
 > This isn't the native Emarsys SDK version
 
-Provides what is the actual `flutterPluginVersion` set in the SDK.
+Provides what is the actual `flutterPluginVersion`.
 ```dart
 Emarsys.config.flutterPluginVersion();
 ```
+
+### 4. Data flows in the plugin
+Using this Flutter plugin means that the automated tracking of the respective Android and iOS Emarsys SDK features will also be active. Details of this are documented for [Android](https://github.com/emartech/android-emarsys-sdk/wiki/Data-flows-in-the-SDK) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki/Data-flows-in-the-SDK).
+In addition to the above whenever the application is started the plugin will submit and Emarsys custom event reporting about the use of the plugin itself. 
+
