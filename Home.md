@@ -2,8 +2,8 @@
 - [What is the Emarsys SDK](#what-is-the-emarsyssdk)
 - [The Emarsys SDK Flutter Plugin](#the-emarsys-sdk-flutter-wrapper)
 - [1. First steps](#1-first-steps)
-    - [1.1 Install Emarsys SDK](#11-install-emarsyssdk)
-    - [1.2 Setup Emarsys SDK](#12-setup-emarsyssdk)
+    - [1.1 Install the Emarsys SDK](#11-install-the-emarsys-sdk)
+    - [1.2 Setup the Emarsys SDK](#12-setup-the-emarsys-sdk)
     - [1.3 setContact](#13-setcontact)
 - [2 Push](#13-setcontact)
     - [2.1 pushSendingEnabled](#21-pushsendingenabled)
@@ -59,7 +59,7 @@ Open the `AndroidManifest.xml` and add the following part in the `application` s
 </service>
 ```
 #### iOS
-You have to extend your `AppDelegate` from our `EmarsysAppDelegate` class to make the SDK usable and add this code part: GeneratedPluginRegistrant.register(with: self)` to the first line of your `didFinishLaunchingWithOptions` method. So without any further modifications, your whole class should look like this:
+You have to extend your `AppDelegate` from our `EmarsysAppDelegate` class to make the SDK usable and add this code part: `GeneratedPluginRegistrant.register(with: self)` to the first line of your `didFinishLaunchingWithOptions` method. So without any further modifications, your whole class should look like this:
 ```swift
 import UIKit
 import Flutter
