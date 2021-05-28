@@ -5,6 +5,7 @@
     - [1.1 Install the Emarsys SDK](#11-install-the-emarsys-sdk)
     - [1.2 Setup the Emarsys SDK](#12-setup-the-emarsys-sdk)
     - [1.3 setContact](#13-setcontact)
+    - [1.4 clearContact](#14-clearcontact)
 - [2 Push](#13-setcontact)
     - [2.1 pushSendingEnabled](#21-pushsendingenabled)
     - [2.2 pushEventStream](#22-pusheventstream)
@@ -40,10 +41,16 @@ For more detailed information about the different features, please visit the doc
 ## 1. First steps
 
 ### 1.1 Install the Emarsys SDK
-To make available the Emarsys SDK for your project, you have to open the project's `pubspec.yaml` file and add this line into the dependencies section:
+> __`Note`__
+>
+> This step will change when the Plugin is available on [pub.dev](https://pub.dev/).
+>
+To make available the Emarsys SDK for your project, you have to open the project's `pubspec.yaml` file and add this into the dependencies section:
 ```yml
-dependencies:
-  emarsys_sdk: ^0.1.0
+emarsys_sdk:
+    git:
+      url: https://github.com/emartech/flutter-emarsys-sdk.git
+      ref: main
 ```
 After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `pub get` in terminal to download the library.
 
@@ -97,7 +104,7 @@ Emarsys.setContact(<contactFieldValue: String>);
 When the user signs out, the `clearContact` method should be used:
 > __`Note`__
 >
-> No need to call `clearContact` every time, even if the user isn't logged in. Just make sure it is called when the user logs out of the application.
+> You only need to call clearContact when you explicitly want to sign out the contact from Emarsys even if the user isn’t logged in into your application.
 ``` dart
 Emarsys.clearContact();
 ```
