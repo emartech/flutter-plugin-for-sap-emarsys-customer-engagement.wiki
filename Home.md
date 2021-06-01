@@ -37,7 +37,7 @@ created a sample application to help in the integration and to give an example. 
 
 On this page we won't go into details about how the SDK works, and what the supported features can be used for.
 
-As this plug-in uses the respective Emarsys iOS and Emarsys Android SDK, their requirements apply [iOS SDK Requirements](https://github.com/emartech/ios-emarsys-sdk#3-requirements) [Android SDK Requirements](https://github.com/emartech/android-emarsys-sdk#2-requirements) 
+As this plug-in uses the respective Emarsys iOS and Emarsys Android SDK, their requirements apply ([iOS SDK Requirements](https://github.com/emartech/ios-emarsys-sdk#3-requirements)), ([Android SDK Requirements](https://github.com/emartech/android-emarsys-sdk#2-requirements)) 
 For more detailed information about the different features, please visit the documentation for [iOS SDK](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android SDK](https://github.com/emartech/android-emarsys-sdk/wiki).
 
 ## 1. First steps
