@@ -32,7 +32,8 @@ The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightf
 >
 > The currently supported platforms are iOS and Android.
 
-The Emarsys SDK Flutter Plugin is the official plugin to help integrate Emarsys into your Flutter application.
+The Emarsys SDK Flutter Plugin is the official plugin to help integrate Emarsys into your Flutter application. We have 
+created a sample application to help in the integration and to give an example. The Flutter sample application is published [here](https://github.com/emartech/flutter-emarsys-sdk/tree/master/example)
 
 On this page we won't go into details about how the SDK works, and what the supported features can be used for.
 
