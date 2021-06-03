@@ -1,6 +1,6 @@
 ## Contents
 - [What is the Emarsys SDK](#what-is-the-emarsyssdk)
-- [The Emarsys SDK Flutter Plugin](#the-emarsys-sdk-flutter-wrapper)
+- [The Flutter plug-in for SAP Emarsys Customer Engagement](#the-emarsys-sdk-flutter-wrapper)
 - [1. First steps](#1-first-steps)
     - [1.1 Install the Emarsys SDK](#11-install-the-emarsys-sdk)
     - [1.2 Setup the Emarsys SDK](#12-setup-the-emarsys-sdk)
@@ -27,12 +27,12 @@
 ## What is the Emarsys SDK
 The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
 
-## The Emarsys SDK Flutter Plugin
+## The Flutter plug-in for SAP Emarsys Customer Engagement
 > __`Note`__
 >
 > The currently supported platforms are iOS and Android.
 
-The Emarsys SDK Flutter Plugin is the official plugin to help integrate Emarsys into your Flutter application. We have 
+The Flutter plug-in for SAP Emarsys Customer Engagement is the official plugin to help integrate Emarsys into your Flutter application. We have 
 created a sample application to help in the integration and to give an example. The Flutter sample application is published [here](https://github.com/emartech/flutter-emarsys-sdk/tree/master/example).
 
 On this page we won't go into details about how the SDK works, and what the supported features can be used for.
