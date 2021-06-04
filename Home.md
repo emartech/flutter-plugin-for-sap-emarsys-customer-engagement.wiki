@@ -52,7 +52,7 @@ To make available the Emarsys SDK for your project, you have to open the project
 emarsys_sdk:
     git:
       url: https://github.com/emartech/flutter-emarsys-sdk.git
-      ref: main
+      ref: master
 ```
 After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `pub get` in terminal to download the library.
 
