@@ -61,7 +61,7 @@ To make the SDK usable in your project, you have to do a few initial steps in th
 #### Android
 Open the `AndroidManifest.xml` and add the following part in the `application` section:
 ```xml
-<service android:name="com.emarsys.emarsys_sdk.EmarsysMessagingService">
+<service android:name="com.emarsys.emarsys_sdk.api.EmarsysMessagingService">
     <intent-filter>
         <action android:name="com.google.firebase.MESSAGING_EVENT" />
     </intent-filter>
