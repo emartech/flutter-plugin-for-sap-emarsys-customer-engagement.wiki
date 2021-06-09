@@ -59,6 +59,9 @@ After our SDK as dependency has been added to the `pubspec.yaml`, you have to ca
 ### 1.2 Setup the Emarsys SDK
 To make the SDK usable in your project, you have to do a few initial steps in the native part.
 #### Android
+
+Copy your google-services.json to the `android/app` directory of your Flutter application. 
+
 Open the `AndroidManifest.xml` and add the following part in the `application` section:
 ```xml
 <service android:name="com.emarsys.emarsys_sdk.api.EmarsysMessagingService">
