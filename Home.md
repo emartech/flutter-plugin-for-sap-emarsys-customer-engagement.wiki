@@ -84,7 +84,12 @@ import emarsys_sdk
 }
 ```
 #### Flutter
-To be able to use the SDK in your project's `main.dart` class, in the `main` method after the `WidgetsFlutterBinding.ensureInitialized();` line you have to setup the Emarsys SDK with config:
+To be able to use the SDK in your project import the Emarsys plugin like in the following example
+```dart
+import 'package:emarsys_sdk/emarsys_sdk.dart';
+```
+
+Then in the `main` method after the `WidgetsFlutterBinding.ensureInitialized();` line you have to setup the Emarsys SDK with config:
 
 ``` dart
 void main() {
