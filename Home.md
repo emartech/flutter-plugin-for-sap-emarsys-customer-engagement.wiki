@@ -122,7 +122,7 @@ Emarsys.clearContact();
 ### 2.1 pushSendingEnabled
 > __`Note`__
 >
-> By default the Emarsys SDK plugin will set `pushSendingEnabled` to `true`, to ensure that the application will be able to receive remote notifications.
+> By default the Flutter plug-in will set `pushSendingEnabled` to `true`, to ensure that the application will be able to receive remote notifications.
 
 
 
