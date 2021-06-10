@@ -44,7 +44,7 @@ As this plug-in uses the respective Emarsys iOS and Emarsys Android SDK, their r
 ### 1.1 Install the Emarsys SDK
 > __`Note`__
 >
-> This step will change when the Plugin is available on [pub.dev](https://pub.dev/).
+> This step will change when the plug-in is available on [pub.dev](https://pub.dev/).
 >
 To make available the Emarsys SDK for your project, you have to open the project's `pubspec.yaml` file and add this into the dependencies section:
 ```yml
