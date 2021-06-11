@@ -32,7 +32,7 @@ The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightf
 >
 > The currently supported platforms are iOS and Android.
 
-The Flutter plug-in for SAP Emarsys Customer Engagement is the official plug-in to help integrate Emarsys into your Flutter application. We have created a sample application to help in the integration and to give an example. The Flutter sample application is published [here](https://github.com/emartech/flutter-emarsys-sdk/tree/master/example).
+The Flutter plug-in for SAP Emarsys Customer Engagement is the official plug-in to help integrate Emarsys into your Flutter application. We have created a sample application to help in the integration and to give an example. The Flutter sample application is published [here](https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement/tree/master/example).
 
 On this page we won't go into details about how the underlying Emarsys SDK works and how the supported features can be used. For more detailed information about the different features, please visit the documentation for the [iOS SDK](https://github.com/emartech/ios-emarsys-sdk/wiki) or the [Android SDK](https://github.com/emartech/android-emarsys-sdk/wiki).
 
@@ -50,7 +50,7 @@ To make available the Emarsys SDK for your project, you have to open the project
 ```yml
 emarsys_sdk:
     git:
-      url: https://github.com/emartech/flutter-emarsys-sdk.git
+      url: https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement.git
       ref: master
 ```
 After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `pub get` in terminal to download the library.
