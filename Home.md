@@ -61,7 +61,7 @@ emarsys_sdk:
       url: https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement.git
       ref: master
 ```
-After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `pub get` in terminal to download the library.
+After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `flutter pub get` in terminal to download the library.
 
 ### 1.2 Setup the Emarsys SDK
 To make the SDK usable in your project, you have to do a few initial steps in the native part.
