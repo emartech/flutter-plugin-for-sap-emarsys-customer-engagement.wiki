@@ -102,6 +102,9 @@ import 'package:emarsys_sdk/emarsys_sdk.dart';
 ```
 
 Then in the `main` method after the `WidgetsFlutterBinding.ensureInitialized();` line you have to setup the Emarsys SDK with config:
+> __`IMPORTANT`__
+>
+>  Please make sure that `WidgetsFlutterBinding.ensureInitialized();` has been added to the first line of the main method.
 
 ``` dart
 void main() {
