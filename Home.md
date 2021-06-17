@@ -38,7 +38,15 @@ On this page we won't go into details about how the underlying Emarsys SDK works
 
 As this plug-in uses the respective Emarsys iOS and Emarsys Android SDK, their requirements apply ([iOS SDK Requirements](https://github.com/emartech/ios-emarsys-sdk#3-requirements), [Android SDK Requirements](https://github.com/emartech/android-emarsys-sdk#2-requirements)) 
 
+## Requirements
 
+### Android
+The minimum Android version should be at least API level 21.
+Requires compileSdkVersion 28 or higher.
+Emarsys SDK is using AndroidX.
+### iOS
+The iOS target should be iOS 11 or higher.
+In order to be able to send push messages to your app, you need to have certifications from Apple Push Notification service (APNs).
 ## 1. First steps
 
 ### 1.1 Install the Emarsys SDK
