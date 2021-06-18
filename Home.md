@@ -68,6 +68,13 @@ After our SDK as dependency has been added to the `pubspec.yaml`, you have to ca
 ### 1.2 Setup the Emarsys SDK
 To make the SDK usable in your project, you have to do a few initial steps in the native part.
 #### Android
+add google-services to your android/app/build.gradle
+
+`apply plugin: 'com.google.gms.google-services'`
+
+then specify your google-services version in your android/build.gradle
+
+`classpath 'com.google.gms:google-services:4.3.8'`
 
 Copy your google-services.json to the `android/app` directory of your Flutter application. 
 
@@ -141,6 +148,24 @@ Emarsys.clearContact();
 
 ```dart
 Emarsys.push.pushSendingEnabled(true);
+```
+
+To be able to show push notifications, the Android notification channels has to be set since API level 26 (Oreo).
+To make integration easier with the SDK we've created a wrapper around the Notification Channels API.
+
+```dart
+Emarsys.push.registerAndroidNotificationChannels([
+    NotificationChannel(
+        id: "ems_sample_news",
+        name: "News",
+        description: "News and updates go into this channel",
+        importance: NotificationChannel.IMPORTANCE_HIGH),
+    NotificationChannel(
+        id: "ems_sample_messages",
+        name: "Messages",
+        description: "Important messages go into this channel",
+        importance: NotificationChannel.IMPORTANCE_HIGH),
+  ]);
 ```
 
 ### 2.2 pushEventStream
