@@ -87,6 +87,31 @@ Open the `AndroidManifest.xml` and add the following part in the `application` s
 </service>
 ```
 #### iOS
+Open the iOS app in `XCode` and add the following capabilities to the applications target:
+* Push Notifications
+* Background Modes, with `Background fetch, Remote Notifications, Background processing` enabled
+
+Then add a `Notification Extension Service` target to your project.
+
+Extend your `Podfile` with:
+```ruby
+target '<Your Notification Extension Service Name>' do
+  use_frameworks!
+  use_modular_headers!
+
+  pod 'EmarsysNotificationService'
+end
+```
+
+After a `pod deintegrate` and `pod install` extend your Notification Extension Service from `EMSNotificationService`
+```swift
+import UserNotifications
+import EmarsysNotificationService
+
+class NotificationService: EMSNotificationService {
+}
+```
+
 You have to extend your `AppDelegate` from our `EmarsysAppDelegate` class to make the SDK usable and add this code part: `GeneratedPluginRegistrant.register(with: self)` to the first line of your `didFinishLaunchingWithOptions` method. So without any further modifications, your whole class should look like this:
 ```swift
 import UIKit
