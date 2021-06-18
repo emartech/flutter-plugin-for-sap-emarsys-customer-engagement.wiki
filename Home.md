@@ -68,11 +68,11 @@ After our SDK as dependency has been added to the `pubspec.yaml`, you have to ca
 ### 1.2 Setup the Emarsys SDK
 To make the SDK usable in your project, you have to do a few initial steps in the native part.
 #### Android
-add google-services to your android/app/build.gradle
+add google-services to your `android/app/build.gradle`
 
 `apply plugin: 'com.google.gms.google-services'`
 
-then specify your google-services version in your android/build.gradle
+then specify your google-services version in your `android/build.gradle`, under `buildscript/dependencies`
 
 `classpath 'com.google.gms:google-services:4.3.8'`
 
