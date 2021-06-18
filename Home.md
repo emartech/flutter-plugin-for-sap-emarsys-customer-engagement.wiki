@@ -68,11 +68,11 @@ After our SDK as dependency has been added to the `pubspec.yaml`, you have to ca
 ### 1.2 Setup the Emarsys SDK
 To make the SDK usable in your project, you have to do a few initial steps in the native part.
 #### Android
-add google-services to your `android/app/build.gradle`
+Add google-services to your `android/app/build.gradle`
 
 `apply plugin: 'com.google.gms.google-services'`
 
-then specify your google-services version in your `android/build.gradle`, under `buildscript/dependencies`
+Then specify your google-services version in your `android/build.gradle`, under `buildscript/dependencies`
 
 `classpath 'com.google.gms:google-services:4.3.8'`
 
@@ -86,6 +86,9 @@ Open the `AndroidManifest.xml` and add the following part in the `application` s
     </intent-filter>
 </service>
 ```
+
+Extend from `FlutterFragmentActivity` instead of `FlutterActivity` in the `android/app/.../MainActivity` it is necessary for the SDK, to be able to show In-App and Push to In-App messages
+
 #### iOS
 Open the iOS app in `XCode` and add the following capabilities to the applications target:
 * Push Notifications
