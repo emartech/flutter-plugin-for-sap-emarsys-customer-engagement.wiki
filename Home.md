@@ -171,6 +171,8 @@ Emarsys.clearContact();
 > __`Note`__
 >
 > By default the Flutter plug-in will set `pushSendingEnabled` to `true`, to ensure that the application will be able to receive remote notifications.
+>
+> Currently the plug-in doesn't support Huawei Push Kit, only Firebase!
 
 
 
