@@ -12,12 +12,11 @@
     - [2.3 silentPushEventStream](#23-silentpusheventstream)
 - [3 Config](#3-config)
     - [3.1 applicationCode](#31-applicationcode)
-    - [3.2 contactFieldId](#32-contactfieldid)
-    - [3.3 hardwareId](#33-hardwareid)
-    - [3.4 languageCode](#34-languagecode)
-    - [3.5 notificationSettings](#35-notificationsettings)
-    - [3.6 sdkVersion](#36-sdkversion)
-    - [3.7 flutterPluginVersion](#37-flutterpluginversion)
+    - [3.2 hardwareId](#32-hardwareid)
+    - [3.3 languageCode](#33-languagecode)
+    - [3.4 notificationSettings](#34-notificationsettings)
+    - [3.5 sdkVersion](#35-sdkversion)
+    - [3.6 flutterPluginVersion](#36-flutterpluginversion)
 - [4 Data flows in the plugin](#4-Data-flows-in-the-plugin)
 
 > __`Note`__
@@ -145,16 +144,16 @@ Then in the `main` method after the `WidgetsFlutterBinding.ensureInitialized();`
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   Emarsys.setup(
-      EmarsysConfig(<contactFieldId: int>, <applicationCode: String>));
+      EmarsysConfig(<applicationCode: String>));
 
   runApp(MyApp());
 }
 ```
 
 ### 1.3 setContact
-After application setup is finished, you can use `setContact` method to identify the user with `contactFieldValue`.
+After application setup is finished, you can use `setContact` method to identify the user with a `contactFieldId` and a `contactFieldValue`.
 ``` dart
-Emarsys.setContact(<contactFieldValue: String>);
+Emarsys.setContact(<contactFieldId: int>, <contactFieldValue: String>);
 ```
 
 ### 1.4 clearContact
@@ -223,30 +222,24 @@ Provides what is the actual `applicationCode` set in the SDK.
 ```dart
 Emarsys.config.applicationCode();
 ```
-
-### 3.2 contactFieldId
-Provides what is the actual `contactFieldId` set in the SDK.
-```dart
-Emarsys.config.contactFieldId();
-```
-### 3.3 hardwareId
+### 3.2 hardwareId
 Provides what is the actual `hardwareId` set in the SDK.
 ```dart
 Emarsys.config.hardwareId();
 ```
-### 3.4 languageCode
+### 3.3 languageCode
 Provides what is the actual `languageCode` set in the SDK.
 ```dart
 Emarsys.config.languageCode();
 ```
-### 3.5 notificationSettings
+### 3.4 notificationSettings
 Provides what is the actual `notificationSettings` set in the SDK.
 
 This method will return with a `NotificationSettings` object, which contains the current notification settings, based on which platform your application runs at the moment.
 ```dart
 Emarsys.config.notificationSettings();
 ```
-### 3.6 sdkVersion
+### 3.5 sdkVersion
 > __`Note`__
 > 
 > This isn't the Flutter plug-in version.
@@ -256,7 +249,7 @@ Provides what is the actual native `sdkVersion` set in the SDK.
 Emarsys.config.sdkVersion();
 ```
 
-### 3.7 flutterPluginVersion
+### 3.6 flutterPluginVersion
 > __`Note`__
 > 
 > This isn't the native Emarsys SDK version.
