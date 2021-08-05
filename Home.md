@@ -52,18 +52,13 @@ As this plug-in uses the respective Emarsys iOS and Emarsys Android SDK, their r
 ## 1. First steps
 
 ### 1.1 Install the Emarsys SDK
-> __`Note`__
->
-> This step will change when the plug-in is available on [pub.dev](https://pub.dev/).
->
-To make available the Emarsys SDK for your project, you have to open the project's `pubspec.yaml` file and add this into the dependencies section:
+To make the Emarsys SDK available for your project, you have to open the project's `pubspec.yaml` file and add this into the dependencies section:
 ```yml
-emarsys_sdk:
-    git:
-      url: https://github.com/emartech/flutter-plugin-for-sap-emarsys-customer-engagement.git
-      ref: 0.1.1
+emarsys_sdk: ^0.1.1
 ```
 After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `flutter pub get` in terminal to download the library.
+
+The official `pub.dev` page of the plug-in is available [here](https://pub.dev/packages/emarsys_sdk).
 
 ### 1.2 Setup the Emarsys SDK
 To make the SDK usable in your project, you have to do a few initial steps in the native part.
