@@ -62,20 +62,27 @@ The official `pub.dev` page of the plug-in is available [here](https://pub.dev/p
 
 ### 1.2 Setup the Emarsys SDK
 To make the SDK usable in your project, you have to do a few initial steps in the native part.
-#### Android
+#### __Android__
+
+Extend from `FlutterFragmentActivity` instead of `FlutterActivity` in the `android/app/.../MainActivity` it is necessary for the SDK, to be able to show In-App and Push to In-App messages
+
+To be able to receive push messages please see the following sections to enable support for Firebase and/or Huawei services.
+
+#### Firebase
+
 Add google-services to your `android/app/build.gradle`
 
 `apply plugin: 'com.google.gms.google-services'`
 
 Then specify your google-services version in your `android/build.gradle`, under `buildscript/dependencies`
 
-`classpath 'com.google.gms:google-services:4.3.8'`
+`classpath 'com.google.gms:google-services:<LATEST_VERSION>'`
 
 Copy your google-services.json to the `android/app` directory of your Flutter application. 
 
 Open the `AndroidManifest.xml` and add the following part in the `application` section:
 ```xml
-<service android:name="com.emarsys.emarsys_sdk.api.EmarsysMessagingService">
+<service android:name="com.emarsys.emarsys_sdk.api.EmarsysFirebaseMessagingService">
     <intent-filter>
         <action android:name="com.google.firebase.MESSAGING_EVENT" />
     </intent-filter>
@@ -84,7 +91,30 @@ Open the `AndroidManifest.xml` and add the following part in the `application` s
 
 Extend from `FlutterFragmentActivity` instead of `FlutterActivity` in the `android/app/.../MainActivity` it is necessary for the SDK, to be able to show In-App and Push to In-App messages
 
-#### iOS
+#### Huawei
+> __Important Note__: Push sending for [Huawei is unavailable](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/emui-version-dependent-0000001050042515) for devices below API level 22!
+> 
+> Emarsys SDK checks if the device has Google Play Services available and if not, it is considered as a `Huawei` device. Please note that as Google Play Services is not availeble with Huawei only integrations, [Geofencing](https://github.com/emartech/android-emarsys-sdk/wiki#8-geofence) will not work!
+
+Copy your agconnect-services.json to the `android/app` directory of your Flutter application. 
+
+Open the `AndroidManifest.xml` and add the following parts in the `application` section:
+```xml
+<meta-data
+    android:name="com.huawei.hms.client.channel.androidMarket"
+    android:value="false" />
+<meta-data
+    android:name="push_kit_auto_init_enabled"
+    android:value="true" />
+<service android:name="com.emarsys.emarsys_sdk.api.EmarsysHuaweiMessagingService">
+    <intent-filter>
+        <action android:name="com.google.huawei.MESSAGING_EVENT" />
+    </intent-filter>
+</service>
+```
+
+
+#### __iOS__
 Open the iOS app in `XCode` and add the following capabilities to the applications target:
 * Push Notifications
 * Background Modes, with `Background fetch, Remote Notifications, Background processing` enabled
@@ -125,7 +155,7 @@ import emarsys_sdk
     }
 }
 ```
-#### Flutter
+#### __Flutter__
 To be able to use the SDK in your project import the Emarsys plugin like in the following example
 ```dart
 import 'package:emarsys_sdk/emarsys_sdk.dart';
