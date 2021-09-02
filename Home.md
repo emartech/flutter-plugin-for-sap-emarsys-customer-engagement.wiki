@@ -6,19 +6,32 @@
     - [1.2 Setup the Emarsys SDK](#12-setup-the-emarsys-sdk)
     - [1.3 setContact](#13-setcontact)
     - [1.4 clearContact](#14-clearcontact)
-- [2 Push](#13-setcontact)
-    - [2.1 pushSendingEnabled](#21-pushsendingenabled)
-    - [2.2 pushEventStream](#22-pusheventstream)
-    - [2.3 silentPushEventStream](#23-silentpusheventstream)
-- [3 Config](#3-config)
-    - [3.1 applicationCode](#31-applicationcode)
-    - [3.2 contactFieldId](#32-contactfieldid)
-    - [3.3 hardwareId](#33-hardwareid)
-    - [3.4 languageCode](#34-languagecode)
-    - [3.5 notificationSettings](#35-notificationsettings)
-    - [3.6 sdkVersion](#36-sdkversion)
-    - [3.7 flutterPluginVersion](#37-flutterpluginversion)
-- [4 Data flows in the plugin](#4-Data-flows-in-the-plugin)
+- [2. Config](#2-config)
+    - [2.1 changeApplicationCode](#21-changeapplicationcode)
+    - [2.2 applicationCode](#22-applicationcode)
+    - [2.3 contactFieldId](#23-contactfieldid)
+    - [2.4 hardwareId](#24-hardwareid)
+    - [2.5 languageCode](#25-languagecode)
+    - [2.6 notificationSettings](#26-notificationsettings)
+    - [2.7 sdkVersion](#27-sdkversion)
+    - [2.8 flutterPluginVersion](#28-flutterpluginversion)
+- [3. Push](#3-push)
+    - [3.1 pushSendingEnabled](#31-pushsendingenabled)
+    - [3.2 pushEventStream](#32-pusheventstream)
+    - [3.3 silentPushEventStream](#33-silentpusheventstream)
+- [4. In-App](#4-in-app)
+- [5. Inbox](#5-inbox)
+    - [5.1 fetchMessages](#51-fetchmessages)
+    - [5.2 addTag](#52-addtag)
+    - [5.3 removeTag](#53-removetag)
+- [6. Geofence](#6-geofence)
+    - [6.1 enable](#6.1-enable)
+    - [6.2 disable](#6.2-disable)
+    - [6.3 isEnabled](#6.3-isEnabled)
+    - [6.4 geofenceEventStream](#6.4-geofenceEventStream)
+    - [6.5 iosRequestAlwaysAuthorization](#6.5-iosRequestAlwaysAuthorization)
+    - [6.6 initialEnterTriggerEnabled](#6.6-initialEnterTriggerEnabled)
+- [7. Data flows in the plugin](#7-Data-flows-in-the-plugin)
 
 > __`Note`__
 > 
@@ -191,8 +204,73 @@ When the user signs out, the `clearContact` method should be used:
 Emarsys.clearContact();
 ```
 
-## Push
-### 2.1 pushSendingEnabled
+## 2. Config
+Config can be used to access information about the values set in the Emarsys SDK.
+
+### 2.1 changeApplicationCode
+The Plugin provides a way, to change the applicationCode set in the setup. For this, use the `changeApplicationCode` method defined in the `Emarsys.config`
+
+```dart
+Emarsys.config.changeApplicationCode(<newAppCode : String>);
+```
+> __Note__
+>
+>Please keep in mind, if any error occurs during the change process the involved feature will be turned off.
+>
+>When changeApplicationCode has been called, the SDK will log out the user and a setContact(contactFieldId, contactFieldValue) must be called again with the correct contactFieldValue and contactFieldId.
+
+Use cases of applicationCode change can be found on the [native SDK wiki pages](https://github.com/emartech/android-emarsys-sdk/wiki/Config#use-cases-of-applicationcode-change).
+
+### 2.2 applicationCode
+Provides what is the actual `applicationCode` set in the SDK.
+```dart
+Emarsys.config.applicationCode();
+```
+
+### 2.3 contactFieldId
+Provides what is the actual `contactFieldId` set in the SDK.
+```dart
+Emarsys.config.contactFieldId();
+```
+### 2.4 hardwareId
+Provides what is the actual `hardwareId` set in the SDK.
+```dart
+Emarsys.config.hardwareId();
+```
+### 2.5 languageCode
+Provides what is the actual `languageCode` set in the SDK.
+```dart
+Emarsys.config.languageCode();
+```
+### 2.6 notificationSettings
+Provides what is the actual `notificationSettings` set in the SDK.
+
+This method will return with a `NotificationSettings` object, which contains the current notification settings, based on which platform your application runs at the moment.
+```dart
+Emarsys.config.notificationSettings();
+```
+### 2.7 sdkVersion
+> __`Note`__
+> 
+> This isn't the Flutter plug-in version.
+
+Provides what is the actual native `sdkVersion` set in the SDK.
+```dart
+Emarsys.config.sdkVersion();
+```
+
+### 2.8 flutterPluginVersion
+> __`Note`__
+> 
+> This isn't the native Emarsys SDK version.
+
+Provides what is the actual `flutterPluginVersion`.
+```dart
+Emarsys.config.flutterPluginVersion();
+```
+
+## 3. Push
+### 3.1 pushSendingEnabled
 > __`Note`__
 >
 > By default the Flutter plug-in will set `pushSendingEnabled` to `true`, to ensure that the application will be able to receive remote notifications.
@@ -223,7 +301,7 @@ Emarsys.push.registerAndroidNotificationChannels([
   ]);
 ```
 
-### 2.2 pushEventStream
+### 3.2 pushEventStream
 Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`:
 
 ```dart
@@ -232,67 +310,141 @@ Emarsys.push.pushEventStream.listen((event) {
     print(event.payload);
 });
 ```
-### 2.3 silentPushEventStream
+### 3.3 silentPushEventStream
 Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`:
 
 ```dart
 Emarsys.push.silentPushEventStream.listen((event) {
     print(event.name);
     print(event.payload);
-});
+})
 ```
+### 4. In-App
 
-## 3. Config
-Config can be used to access information about the values set in the Emarsys SDK.
+#### 4.1 Overlay In-App
+##### 4.1.1 pause
+##### 4.1.2 resume
+##### 4.1.3 inAppEventStream
 
-### 3.1 applicationCode
-Provides what is the actual `applicationCode` set in the SDK.
+#### 4.2 Inline In-App
+In-App message, that takes place in the application's view hierarchy. Multiple inline In-App components are allowed in one screen.
+
+### 5. Inbox
+User centric inbox solution. Emarsys SDK provides a `Message` named model class to make Inbox information easily accessible.
+```dart 
+class Message extends Equatable {
+  final String id;
+  final String campaignId;
+  final String? collapseId;
+  final String title;
+  final String body;
+  final String? imageUrl;
+  final int receivedAt;
+  final int? updatedAt;
+  final int? expiresAt;
+  final List<String>? tags;
+  final Map<String, String>? properties;
+  final List<ActionModel>? actions;
+}
+```
+The following action types are supported:
+* App event action
 ```dart
-Emarsys.config.applicationCode();
+  AppEventActionModel(
+      {required this.id,
+      required this.title,
+      required this.type,
+      required this.name,
+      this.payload});
+```
+* Custom event action
+```dart
+  AppEventActionModel(
+      {required this.id,
+      required this.title,
+      required this.type,
+      required this.name,
+      this.payload});
+```
+* Open External URL event action
+```dart
+  AppEventActionModel(
+      {required this.id,
+      required this.title,
+      required this.type,
+      required this.name,
+      this.payload});
 ```
 
-### 3.2 contactFieldId
-Provides what is the actual `contactFieldId` set in the SDK.
-```dart
-Emarsys.config.contactFieldId();
-```
-### 3.3 hardwareId
-Provides what is the actual `hardwareId` set in the SDK.
-```dart
-Emarsys.config.hardwareId();
-```
-### 3.4 languageCode
-Provides what is the actual `languageCode` set in the SDK.
-```dart
-Emarsys.config.languageCode();
-```
-### 3.5 notificationSettings
-Provides what is the actual `notificationSettings` set in the SDK.
+#### 5.1 fetchMessages
+In order to receive the messageInbox content, you can use the fetchMessages method.
 
-This method will return with a `NotificationSettings` object, which contains the current notification settings, based on which platform your application runs at the moment.
 ```dart
-Emarsys.config.notificationSettings();
+    Future<List<Message>> messages = Emarsys.messageInbox.fetchMessages();
 ```
-### 3.6 sdkVersion
-> __`Note`__
-> 
-> This isn't the Flutter plug-in version.
+### 5.2 addTag
+To label a message with a tag, you can use addTag method. (for example: "READ", "SEEN" etc)
 
-Provides what is the actual native `sdkVersion` set in the SDK.
 ```dart
-Emarsys.config.sdkVersion();
+    Emarsys.messageInbox.addTag(message.id, <MESSAGE_TAG : String>);
+```
+#### 5.3 removeTag
+To remove a label from a message, you can use removeTag method.
+
+```dart
+    Emarsys.messageInbox.removeTag(message.id, <MESSAGE_TAG : String>);
 ```
 
-### 3.7 flutterPluginVersion
-> __`Note`__
-> 
-> This isn't the native Emarsys SDK version.
+### 6. Geofence
 
-Provides what is the actual `flutterPluginVersion`.
+> __Note__ The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you would like to use the feature please contact your CSM @ Emarsys.
+>
+> __Important Note:__ Geofencing is disabled on Adnroid devices, that does not have Google Play Services!
+
+Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region (represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
+> __Note__
+>
+> Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage. We recommend adding at least 100m of radius to your geofences, to ensure that the triggers happen. Based on the Android documentation only 100 geofences/app can be used, so please be aware that our current geofencing solution only works well when there are no other geofencing solution used by the application.
+
+For more instructions on how to turn on `Geofencing` for different platforms please turn to our native [Android](https://github.com/emartech/android-emarsys-sdk/wiki#requirements) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki#requirements) documentation.
+
+#### 6.1 enable
+The `enable` method is responsible for the activation of this feature
 ```dart
-Emarsys.config.flutterPluginVersion();
+    Emarsys.geofence.enable();
+```
+#### 6.2 disable
+The `disable` method is responsible for disabling this feature
+```dart
+    Emarsys.geofence.disable();
+```
+#### 6.3 isEnabled
+The `isEnabled` method returns if the geofencing is currently enabled or not
+```dart
+Future<bool> isGeofenceEnabled = Emarsys.geofence.isEnabled()
+```
+#### 6.4 geofenceEventStream
+Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`:
+```dart
+  Emarsys.geofence.geofenceEventStream.listen((event) {
+    print(event.name);
+  });
+```
+#### 6.5 iosRequestAlwaysAuthorization
+> __Note:__ Only available on iOS
+
+The requestAlwaysAuthorization method is responsible for asking the required permissions from the user. Calling this method is not necessary, if your app already asked the user for the permissions.
+
+```dart
+Emarsys.geofence.iOSRequestAlwaysAuthorization();
 ```
 
-### 4. Data flows in the plugin
+#### 6.6 initialEnterTriggerEnabled
+When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with Enter type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
+```dart
+    Emarsys.geofence.setInitialEnterTriggerEnabled(<enabled: Boolean>);
+```
+
+### 7. Data flows in the plugin
 Using this Flutter plug-in means that the automated tracking of the respective Android and iOS Emarsys SDK features will also be active. Details of this are documented for [Android](https://github.com/emartech/android-emarsys-sdk/wiki/Data-flows-in-the-SDK) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki/Data-flows-in-the-SDK).
 In addition when the `Emarsys.setup` method is called, the Flutter plug-in will submit an Emarsys custom event reporting that the setup was called from Flutter.
