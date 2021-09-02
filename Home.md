@@ -69,7 +69,7 @@ To make the Emarsys SDK available for your project, you have to open the project
 ```yml
 emarsys_sdk: ^0.1.1
 ```
-After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `flutter pub get` in terminal to download the library.
+After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `flutter pub get` in the terminal to download the library.
 
 The official `pub.dev` page of the plug-in is available [here](https://pub.dev/packages/emarsys_sdk).
 
@@ -107,7 +107,7 @@ Extend from `FlutterFragmentActivity` instead of `FlutterActivity` in the `andro
 #### Huawei
 > __Important Note__: Push sending for [Huawei is unavailable](https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/emui-version-dependent-0000001050042515) for devices below API level 22!
 > 
-> Emarsys SDK checks if the device has Google Play Services available and if not, it is considered as a `Huawei` device. Please note that as Google Play Services is not availeble with Huawei only integrations, [Geofencing](https://github.com/emartech/android-emarsys-sdk/wiki#8-geofence) will not work!
+> Emarsys SDK checks if the device has Google Play Services available and if not, it is considered as a `Huawei` device. Please note that as Google Play Services is not available with Huawei only integrations, [Geofencing](https://github.com/emartech/android-emarsys-sdk/wiki#8-geofence) will not work!
 
 Copy your agconnect-services.json to the `android/app` directory of your Flutter application. 
 
@@ -283,7 +283,7 @@ Emarsys.config.flutterPluginVersion();
 Emarsys.push.pushSendingEnabled(true);
 ```
 
-To be able to show push notifications, the Android notification channels has to be set since API level 26 (Oreo).
+To be able to show push notifications, the Android notification channels have to be set since API level 26 (Oreo).
 To make integration easier with the SDK we've created a wrapper around the Notification Channels API.
 
 ```dart
@@ -399,12 +399,12 @@ To remove a label from a message, you can use removeTag method.
 
 > __Note__ The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you would like to use the feature please contact your CSM @ Emarsys.
 >
-> __Important Note:__ Geofencing is disabled on Adnroid devices, that does not have Google Play Services!
+> __Important Note:__ Geofencing is disabled on Android devices, that do not have Google Play Services!
 
-Geofence makes it available to trigger certain actions based on the users location. When the user enters a predefined region (represented by latitude, longitude and radius) EmarsysSDK fires a customEvent which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
+Geofence makes it available to trigger certain actions based on the user's location. When the user enters a predefined region (represented by latitude, longitude, and radius) EmarsysSDK fires a customEvent which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
 > __Note__
 >
-> Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage. We recommend adding at least 100m of radius to your geofences, to ensure that the triggers happen. Based on the Android documentation only 100 geofences/app can be used, so please be aware that our current geofencing solution only works well when there are no other geofencing solution used by the application.
+> Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage. We recommend adding at least 100m of radius to your geofences, to ensure that the triggers happen. Based on the Android documentation only 100 geofences/app can be used, so please be aware that our current geofencing solution only works well when there are no other geofencing solutions used by the application.
 
 For more instructions on how to turn on `Geofencing` for different platforms please turn to our native [Android](https://github.com/emartech/android-emarsys-sdk/wiki#requirements) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki#requirements) documentation.
 
@@ -433,7 +433,7 @@ Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react
 #### 6.5 iosRequestAlwaysAuthorization
 > __Note:__ Only available on iOS
 
-The requestAlwaysAuthorization method is responsible for asking the required permissions from the user. Calling this method is not necessary, if your app already asked the user for the permissions.
+The requestAlwaysAuthorization method is responsible for asking the required permissions from the user. Calling this method is not necessary if your app already asked the user for the permissions.
 
 ```dart
 Emarsys.geofence.iOSRequestAlwaysAuthorization();
