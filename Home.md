@@ -6,6 +6,7 @@
     - [1.2 Setup the Emarsys SDK](#12-setup-the-emarsys-sdk)
     - [1.3 setContact](#13-setcontact)
     - [1.4 clearContact](#14-clearcontact)
+    - [1.5 trackCustomEvent](#15-trackcustomevent)
 - [2. Config](#2-config)
     - [2.1 changeApplicationCode](#21-changeapplicationcode)
     - [2.2 applicationCode](#22-applicationcode)
@@ -20,6 +21,12 @@
     - [3.2 pushEventStream](#32-pusheventstream)
     - [3.3 silentPushEventStream](#33-silentpusheventstream)
 - [4. In-App](#4-in-app)
+    - [4.1 Overlay In-App](#41-overlay-in-app)
+        - [4.1.1 pause](#411-pause)
+        - [4.1.2 resume](#412-resume)
+        - [4.1.3 isPaused](#413-ispaused)
+        - [4.1.4 inAppEventStream](#414-inappeventstream)
+    - [4.2 Inline In-App](#42-inline-in-app)
 - [5. Inbox](#5-inbox)
     - [5.1 fetchMessages](#51-fetchmessages)
     - [5.2 addTag](#52-addtag)
@@ -204,6 +211,13 @@ When the user signs out, the `clearContact` method should be used:
 Emarsys.clearContact();
 ```
 
+### 1.5 trackCustomEvent
+If you want to track custom events, the trackCustomEvent method should be used, where the eventName parameter is required, but the attributes are optional.
+
+```dart
+Emarsys.trackCustomEvent(<eventName: String>, <attributes: Map<String, Object>?>);
+```
+
 ## 2. Config
 Config can be used to access information about the values set in the Emarsys SDK.
 
@@ -322,11 +336,43 @@ Emarsys.push.silentPushEventStream.listen((event) {
 ### 4. In-App
 
 #### 4.1 Overlay In-App
-##### 4.1.1 pause
-##### 4.1.2 resume
-##### 4.1.3 inAppEventStream
+A full screen In-App dialog, that hovers in front of the application. Only one can be displayed at a time.
 
+##### 4.1.1 pause
+When a critical activity starts and should not be interrupted by In-App, pause In-App messages.
+
+```dart
+    Emarsys.inApp.pause();
+```
+
+##### 4.1.2 resume
+In order to show In-App messages after being paused, use the resume method.
+
+```dart
+    Emarsys.inApp.resume();
+```
+
+##### 4.1.3 isPaused
+
+```dart
+    Emarsys.inApp.isPaused();
+```
+
+##### 4.1.4 inAppEventStream
+Unlike the native Emarsys SDK, you can't register `eventHandlers`, but can react to an event by subscribing to `event streams`:
+
+```dart
+Emarsys.inApp.inAppEventStream.listen((event) {
+    print(event.name);
+    print(event.payload);
+  });
+```
 #### 4.2 Inline In-App
+> __`Note`__
+>
+> This feature is still in development.
+
+
 In-App message, that takes place in the application's view hierarchy. Multiple inline In-App components are allowed in one screen.
 
 ### 5. Inbox
