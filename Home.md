@@ -371,7 +371,7 @@ Emarsys.inApp.inAppEventStream.listen((event) {
 In-App message, that takes place in the application's view hierarchy. Multiple inline In-App components are allowed in one screen.
 
 
-There are 2 possible ways to create `InlineInAppViews` on Android: a [hybrid composition](https://flutter.dev/docs/development/platform-integration/platform-views#hybrid-composition) or a [virtual display](https://flutter.dev/docs/development/platform-integration/platform-views#virtual-display). This can be toggled with the `androidUseVirtualDisplay` flag while creating the `InlineInAppView`.
+There are 2 possible ways to create `InlineInAppViews` on Android: a [hybrid composition](https://flutter.dev/docs/development/platform-integration/platform-views#hybrid-composition) or a [virtual display](https://flutter.dev/docs/development/platform-integration/platform-views#virtual-display). This can be toggled with the `androidUseVirtualDisplay` flag while creating the `InlineInAppView`, by default we use the Hybrid composition.
 
 In case of iOS only [hybrid composition](https://flutter.dev/docs/development/platform-integration/platform-views#ios) is available, so there are no additional flags there.
 
