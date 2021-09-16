@@ -61,7 +61,7 @@ As this plug-in uses the respective Emarsys iOS and Emarsys Android SDK, their r
 ## Requirements
 
 ### Android
-* The minimum Android version should be at least API level 21.
+* The minimum Android version should be at least API level 24.
 * Requires compileSdkVersion 28 or higher.
 * Emarsys SDK is using AndroidX.
 
@@ -74,7 +74,7 @@ As this plug-in uses the respective Emarsys iOS and Emarsys Android SDK, their r
 ### 1.1 Install the Emarsys SDK
 To make the Emarsys SDK available for your project, you have to open the project's `pubspec.yaml` file and add this into the dependencies section:
 ```yml
-emarsys_sdk: ^0.1.1
+emarsys_sdk: ^0.3.0
 ```
 After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `flutter pub get` in the terminal to download the library.
 
@@ -368,12 +368,37 @@ Emarsys.inApp.inAppEventStream.listen((event) {
   });
 ```
 #### 4.2 Inline In-App
-> __`Note`__
->
-> This feature is still in development.
-
-
 In-App message, that takes place in the application's view hierarchy. Multiple inline In-App components are allowed in one screen.
+
+
+There are 2 possible ways to create `InlineInAppViews` on Android: a [hybrid composition](https://flutter.dev/docs/development/platform-integration/platform-views#hybrid-composition) or a [virtual display](https://flutter.dev/docs/development/platform-integration/platform-views#virtual-display). This can be toggled with the `androidUseVirtualDisplay` flag while creating the `InlineInAppView`.
+
+In case of iOS only [hybrid composition](https://flutter.dev/docs/development/platform-integration/platform-views#ios) is available, so there are no additional flags there.
+
+> __Note__ 
+>
+> Our InlineInAppView solution uses Flutter Platform views which allows to embed native views. This Platform view by default has infinite size, which causes the application to crash if it is not wrapped in a sized container. The current recommendation is to wrap these views in a SizedBox or a Container like we do it in this example:
+
+
+```dart
+SizedBox(
+    height: 100,
+    child: InlineInAppView(
+        viewId: <String: viewId>,
+        androidUseVirtualDisplay: true,
+        onAppEvent: (event) {
+            print("eventName: ${event.name}, payload:${event.payload}");
+            },
+        onCompleted: () {
+            print("in-app view has been loaded.");
+            },
+        onClose: () {
+            setState(() {
+                showInlineInApp = false;
+            });
+        },
+    ))
+```
 
 ### 5. Inbox
 User centric inbox solution. Emarsys SDK provides a `Message` named model class to make Inbox information easily accessible.
