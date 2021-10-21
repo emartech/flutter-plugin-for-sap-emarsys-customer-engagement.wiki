@@ -32,13 +32,29 @@
     - [5.2 addTag](#52-addtag)
     - [5.3 removeTag](#53-removetag)
 - [6. Geofence](#6-geofence)
-    - [6.1 enable](#6.1-enable)
-    - [6.2 disable](#6.2-disable)
-    - [6.3 isEnabled](#6.3-isEnabled)
-    - [6.4 geofenceEventStream](#6.4-geofenceEventStream)
-    - [6.5 iosRequestAlwaysAuthorization](#6.5-iosRequestAlwaysAuthorization)
-    - [6.6 initialEnterTriggerEnabled](#6.6-initialEnterTriggerEnabled)
-- [7. Data flows in the plugin](#7-Data-flows-in-the-plugin)
+    - [6.1 enable](#61-enable)
+    - [6.2 disable](#62-disable)
+    - [6.3 isEnabled](#63-isenabled)
+    - [6.4 geofenceEventStream](#64-geofenceeventstream)
+    - [6.5 iosRequestAlwaysAuthorization](#65-iosrequestalwaysauthorization)
+    - [6.6 initialEnterTriggerEnabled](#66-initialentertriggerenabled)
+- [7. Predict](#7-predict)
+    - [7.1 Initialization](#71-initialization)
+    - [7.2 trackCart](#72-trackcart)
+    - [7.3 trackPurchase](#73-trackpurchase)
+    - [7.4 trackItemView](#74-trackitemview)
+    - [7.5 trackCategoryView](#75-trackcategoryview)
+    - [7.6 trackSearchTerm](#76-tracksearchterm)
+    - [7.7 trackTag](#77-tracktag)
+    - [7.8 recommendProducts](#78-recommendproducts)
+        - [7.8.1 recommendationLogic](#781-recommendationlogic)
+        - [7.8.2 variants](#782-variants)    
+        - [7.8.3 recommendationFilters](#783-recommendationfilters)
+        - [7.8.4 limit](#784-limit)
+        - [7.8.5 availabilityZones](#785-availabilityzones)
+        - [7.8.6 usage](#786-usage)        
+    - [7.9 trackRecommendationClick](#79-trackrecommendationclick)
+- [8. Data flows in the plugin](#8-data-flows-in-the-plugin)
 
 > __`Note`__
 > 
@@ -516,6 +532,144 @@ When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the af
     Emarsys.geofence.setInitialEnterTriggerEnabled(<enabled: Boolean>);
 ```
 
-### 7. Data flows in the plugin
+### 7. Predict
+
+We won't go into the details to introduce how Predict works, and what its capabilities are, rather we aim to explain the mapping between the Predict commands and our interface.
+Please visit Predict's [documentation](https://dev.emarsys.com/v2/web-extend-command-reference "Predict documentation") for more information.
+
+
+#### 7.1 Initialization
+To use the Predict functionality you have to set up your `merchantId` during the initialization of the SDK.
+In order to track Predict events, you can use the methods available on our Predict interface.
+
+#### 7.2 trackCart
+When you want to track the cart items in the basket, you can call the `trackCart` method with a list of CartItems. `CartItem` is an interface
+that can be used in your application for your own CartItems and then simply use the same items with the SDK.
+
+###### Dart
+```dart
+await Emarsys.predict.trackCart(cartItems);
+```
+
+#### 7.3 trackPurchase
+To report a purchase event, you should call `trackPurchase` with the items purchased and with an `orderId`.
+
+###### Dart
+```dart
+await Emarsys.predict.trackPurchase(orderId, items);
+```
+
+#### 7.4 trackItemView
+If an item was viewed, use the `trackItemView` method with an `itemId` as a required parameter.
+
+###### Dart
+```dart
+await Emarsys.predict.trackItemView(itemId);
+```
+
+#### 7.5 trackCategoryView
+When the user navigates between the categories, you should call `trackCategoryView` in every navigation. Be aware to send `categoryPath`
+in the required format. Please visit [Predict's documentation]((https://dev.emarsys.com/v2/web-extend-command-reference) "Predict documentation") for more information .
+
+###### Dart
+```dart
+await Emarsys.predict.trackCategoryView(categoryPath);
+```
+
+#### 7.6 trackSearchTerm
+To report search terms entered by the contact, use `trackSearchTerm` method.
+
+###### Dart
+```dart
+await Emarsys.predict.trackSearchTerm(searchTerm);
+```
+
+#### 7.7 trackTag
+To track custom tags, use the `trackTag` method, where, the `eventName` parameter is required, but the `attributes` is optional.
+
+###### Dart
+```dart
+await Emarsys.predict.trackTag(eventName, attributes);
+```
+
+#### 7.8 recommendProducts
+With the Emarsys SDK you can ask for `product recommendations` based on different recommendation `logics`.
+
+> __`Note`__
+>  
+> `recommendProducts` __is also going to track__ the `value` attached to the `logic` on the backend, so no additional tracking needed when using recommendations!
+
+##### 7.8.1 logic
+This is a required parameter of the `recommendProducts` method.
+
+ The currently supported logics are:
+ 
+* `SEARCH` - based on `searchTerm`
+* `CART` - based on `cartItems`
+* `RELATED` - based on `itemViewId`
+* `CATEGORY` - based on `categoryPath`
+* `ALSO_BOUGHT` - based on `itemViewId`
+* `POPULAR` - based on `categoryPath`
+* `PERSONAL` - based on current browsing and activity
+* `HOME` - based on most recent browsing behaviour
+
+> __`Note`__
+>  
+> For more information on the recommender logics, please visit [the official documentation](https://help.emarsys.com/hc/en-us/articles/115004662189-Web-Recommender-logics "The Official Documentation").
+
+You can pass the values to the chosen recommendation logic, but if you leave it empty, the SDK handles it and uses the last tracked values.
+
+#### 7.8.2 variants
+Variants are used by the `HOME` and `PERSONAL` logic types. By adding a list of Strings used as suffixes to logic names, recommendations are grouped by the variants provided.
+
+##### 7.8.3 filters
+This is an optional parameter of the `recommendProducts` method.
+
+You can filter `product recommendations` with the SDK by building `RecommendationFilters`. 
+There are two types of filters: `Exclude` or `Include`.
+
+In every case there are four types of comparators you can use to compare your chosen field to expectationValue:
+
+* `isValue` - checking if the `field` is matching the `value`
+* `inValues` - any of the `values` has a match with the `field`
+* `hasValue` - One of the `field` values is equal to `expectation value` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+* `overlapsValues` - One or more of the `field` values are found in `expectation values` (applicable only to [fields containing multiple values](https://help.emarsys.com/hc/en-us/articles/360010573974-csv-guidelines#field-with-multiple-values))
+
+ For further information please check the [predict documentation](https://dev.emarsys.com/v2/web-extend-command-reference/web-extend-exclude "Documentation of Exclude feature").
+ 
+##### 7.8.4 limit
+This is an optional parameter of the `recommendProducts` method.
+
+You can limit the number of recommended `products` received by defining a limit. 
+This is an optional parameter, by default its value is `5`.
+
+##### 7.8.5 availabilityZones
+This is an optional parameter of the `recommendProducts` method.
+
+You can personalize the recommendation further by setting the `availabilityZones` parameter of the recommendation, to only recommend the locally available products.
+
+For more information please check the [Emarsys Predict documentation](https://help.emarsys.com/hc/en-us/articles/115004667229-End-user-guides-Web-Recommender-for-localized-websites#using-availability-zones "Emarsys Predict documentation")
+
+##### 7.8.6 usage
+The SDK is going to retrieve recommended `products` as result of the `recommendProducts` method
+
+###### Dart
+```dart
+var products = await Emarsys.predict.recommendProducts(
+        logic: recommendationLogic,
+        filters: [recommendationFilter],
+        limit: 5,
+        availabilityZone: "HU");
+```
+
+#### 7.9 trackRecommendationClick
+The Emarsys SDK doesn't track automatically __recommendationClicks__, so you have to call __manually__ `trackRecommendationClick` when an interaction happens with any of the recommended `products`.
+
+###### Dart
+```dart
+Emarsys.getPredict().trackRecommendationClick(Product clickedProduct);
+```
+
+### 8. Data flows in the plugin
 Using this Flutter plug-in means that the automated tracking of the respective Android and iOS Emarsys SDK features will also be active. Details of this are documented for [Android](https://github.com/emartech/android-emarsys-sdk/wiki/Data-flows-in-the-SDK) and [iOS](https://github.com/emartech/ios-emarsys-sdk/wiki/Data-flows-in-the-SDK).
 In addition when the `Emarsys.setup` method is called, the Flutter plug-in will submit an Emarsys custom event reporting that the setup was called from Flutter.
