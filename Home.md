@@ -38,6 +38,7 @@
     - [6.4 geofenceEventStream](#64-geofenceeventstream)
     - [6.5 iosRequestAlwaysAuthorization](#65-iosrequestalwaysauthorization)
     - [6.6 initialEnterTriggerEnabled](#66-initialentertriggerenabled)
+    - [6.7 registeredGeofences](#67-registeredgeofences)
 - [7. Predict](#7-predict)
     - [7.1 Initialization](#71-initialization)
     - [7.2 trackCart](#72-trackcart)
@@ -530,6 +531,12 @@ Emarsys.geofence.iOSRequestAlwaysAuthorization();
 When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with Enter type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
 ```dart
     Emarsys.geofence.setInitialEnterTriggerEnabled(<enabled: Boolean>);
+```
+
+#### 6.7 registeredGeofences
+You can access the registered geofences from the device using the registeredGeofences method.
+```dart
+    Future<List<GeofenceModel>> registeredGeofences = Emarsys.geofence.registeredGeofences();
 ```
 
 ### 7. Predict
