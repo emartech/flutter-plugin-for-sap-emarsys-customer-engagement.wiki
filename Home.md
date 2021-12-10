@@ -490,6 +490,12 @@ To remove a label from a message, you can use removeTag method.
 > __Important Note:__ Geofencing is disabled on Android devices, that do not have Google Play Services!
 
 Geofence makes it available to trigger certain actions based on the user's location. When the user enters a predefined region (represented by latitude, longitude, and radius) EmarsysSDK fires a customEvent which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
+
+### Currently supported triggers
+The geofence feature has two different trigger types: `ENTER` and `EXIT`.
+* `ENTER` triggers when the user reaches the bounds of the geofence and enters it.
+* `EXIT` triggers when the user reaches the bounds of the geofence and exits it.
+
 > __Note__
 >
 > Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage. We recommend adding at least 100m of radius to your geofences, to ensure that the triggers happen. Based on the Android documentation only 100 geofences/app can be used, so please be aware that our current geofencing solution only works well when there are no other geofencing solutions used by the application.
