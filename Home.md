@@ -11,7 +11,7 @@
     - [2.1 changeApplicationCode](#21-changeapplicationcode)
     - [2.2 applicationCode](#22-applicationcode)
     - [2.3 changeMerchantId](#23-changemerchantid)
-    - [2.4 changeMerchantId](#24-merchantid)
+    - [2.4 merchantId](#24-merchantid)
     - [2.5 contactFieldId](#25-contactfieldid)
     - [2.6 hardwareId](#26-hardwareid)
     - [2.7 languageCode](#27-languagecode)
