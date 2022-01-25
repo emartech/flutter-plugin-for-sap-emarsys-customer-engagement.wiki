@@ -10,12 +10,14 @@
 - [2. Config](#2-config)
     - [2.1 changeApplicationCode](#21-changeapplicationcode)
     - [2.2 applicationCode](#22-applicationcode)
-    - [2.3 contactFieldId](#23-contactfieldid)
-    - [2.4 hardwareId](#24-hardwareid)
-    - [2.5 languageCode](#25-languagecode)
-    - [2.6 notificationSettings](#26-notificationsettings)
-    - [2.7 sdkVersion](#27-sdkversion)
-    - [2.8 flutterPluginVersion](#28-flutterpluginversion)
+    - [2.3 changeMerchantId](#23-changemerchantid)
+    - [2.4 changeMerchantId](#24-merchantid)
+    - [2.5 contactFieldId](#25-contactfieldid)
+    - [2.6 hardwareId](#26-hardwareid)
+    - [2.7 languageCode](#27-languagecode)
+    - [2.8 notificationSettings](#28-notificationsettings)
+    - [2.9 sdkVersion](#29-sdkversion)
+    - [2.10 flutterPluginVersion](#210-flutterpluginversion)
 - [3. Push](#3-push)
     - [3.1 pushSendingEnabled](#31-pushsendingenabled)
     - [3.2 pushEventStream](#32-pusheventstream)
@@ -258,29 +260,45 @@ Provides what is the actual `applicationCode` set in the SDK.
 Emarsys.config.applicationCode();
 ```
 
-### 2.3 contactFieldId
+### 2.3 changeMerchantId
+The Plugin provides a way, to change the `merchantId` set in the setup. For this, use the `changeMerchantId` method defined in the `Emarsys.config`
+```dart
+Emarsys.config.changeMerchantId(<newMerchantId : String>);
+```
+
+### 2.4 merchantId
+Provides what is the actual `merchantId` set in the SDK.
+```dart
+Emarsys.config.merchantId();
+```
+
+### 2.5 contactFieldId
 Provides what is the actual `contactFieldId` set in the SDK.
 ```dart
 Emarsys.config.contactFieldId();
 ```
-### 2.4 hardwareId
+
+### 2.6 hardwareId
 Provides what is the actual `hardwareId` set in the SDK.
 ```dart
 Emarsys.config.hardwareId();
 ```
-### 2.5 languageCode
+
+### 2.7 languageCode
 Provides what is the actual `languageCode` set in the SDK.
 ```dart
 Emarsys.config.languageCode();
 ```
-### 2.6 notificationSettings
+
+### 2.8 notificationSettings
 Provides what is the actual `notificationSettings` set in the SDK.
 
 This method will return with a `NotificationSettings` object, which contains the current notification settings, based on which platform your application runs at the moment.
 ```dart
 Emarsys.config.notificationSettings();
 ```
-### 2.7 sdkVersion
+
+### 2.9 sdkVersion
 > __`Note`__
 > 
 > This isn't the Flutter plug-in version.
@@ -290,7 +308,7 @@ Provides what is the actual native `sdkVersion` set in the SDK.
 Emarsys.config.sdkVersion();
 ```
 
-### 2.8 flutterPluginVersion
+### 2.10 flutterPluginVersion
 > __`Note`__
 > 
 > This isn't the native Emarsys SDK version.
