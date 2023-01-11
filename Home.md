@@ -10,18 +10,17 @@
 - [2. Config](#2-config)
     - [2.1 changeApplicationCode](#21-changeapplicationcode)
     - [2.2 applicationCode](#22-applicationcode)
-    - [2.3 changeMerchantId](#23-changemerchantid)
-    - [2.4 merchantId](#24-merchantid)
-    - [2.5 contactFieldId](#25-contactfieldid)
-    - [2.6 hardwareId](#26-hardwareid)
-    - [2.7 languageCode](#27-languagecode)
-    - [2.8 notificationSettings](#28-notificationsettings)
-    - [2.9 sdkVersion](#29-sdkversion)
-    - [2.10 flutterPluginVersion](#210-flutterpluginversion)
+    - [2.3 contactFieldId](#23-contactfieldid)
+    - [2.4 hardwareId](#24-hardwareid)
+    - [2.5 languageCode](#25-languagecode)
+    - [2.6 notificationSettings](#26-notificationsettings)
+    - [2.7 sdkVersion](#27-sdkversion)
+    - [2.8 flutterPluginVersion](#28-flutterpluginversion)
 - [3. Push](#3-push)
     - [3.1 pushSendingEnabled](#31-pushsendingenabled)
     - [3.2 pushEventStream](#32-pusheventstream)
     - [3.3 silentPushEventStream](#33-silentpusheventstream)
+    - [3.4 setPushToken](#34-setpushtoken)
 - [4. In-App](#4-in-app)
     - [4.1 Overlay In-App](#41-overlay-in-app)
         - [4.1.1 pause](#411-pause)
@@ -40,7 +39,6 @@
     - [6.4 geofenceEventStream](#64-geofenceeventstream)
     - [6.5 iosRequestAlwaysAuthorization](#65-iosrequestalwaysauthorization)
     - [6.6 initialEnterTriggerEnabled](#66-initialentertriggerenabled)
-    - [6.7 registeredGeofences](#67-registeredgeofences)
 - [7. Predict](#7-predict)
     - [7.1 Initialization](#71-initialization)
     - [7.2 trackCart](#72-trackcart)
@@ -260,45 +258,29 @@ Provides what is the actual `applicationCode` set in the SDK.
 Emarsys.config.applicationCode();
 ```
 
-### 2.3 changeMerchantId
-The Plugin provides a way, to change the `merchantId` set in the setup. For this, use the `changeMerchantId` method defined in the `Emarsys.config`
-```dart
-Emarsys.config.changeMerchantId(<newMerchantId : String>);
-```
-
-### 2.4 merchantId
-Provides what is the actual `merchantId` set in the SDK.
-```dart
-Emarsys.config.merchantId();
-```
-
-### 2.5 contactFieldId
+### 2.3 contactFieldId
 Provides what is the actual `contactFieldId` set in the SDK.
 ```dart
 Emarsys.config.contactFieldId();
 ```
-
-### 2.6 hardwareId
+### 2.4 hardwareId
 Provides what is the actual `hardwareId` set in the SDK.
 ```dart
 Emarsys.config.hardwareId();
 ```
-
-### 2.7 languageCode
+### 2.5 languageCode
 Provides what is the actual `languageCode` set in the SDK.
 ```dart
 Emarsys.config.languageCode();
 ```
-
-### 2.8 notificationSettings
+### 2.6 notificationSettings
 Provides what is the actual `notificationSettings` set in the SDK.
 
 This method will return with a `NotificationSettings` object, which contains the current notification settings, based on which platform your application runs at the moment.
 ```dart
 Emarsys.config.notificationSettings();
 ```
-
-### 2.9 sdkVersion
+### 2.7 sdkVersion
 > __`Note`__
 > 
 > This isn't the Flutter plug-in version.
@@ -308,7 +290,7 @@ Provides what is the actual native `sdkVersion` set in the SDK.
 Emarsys.config.sdkVersion();
 ```
 
-### 2.10 flutterPluginVersion
+### 2.8 flutterPluginVersion
 > __`Note`__
 > 
 > This isn't the native Emarsys SDK version.
@@ -368,6 +350,14 @@ Emarsys.push.silentPushEventStream.listen((event) {
     print(event.payload);
 })
 ```
+
+### 3.4 setPushToken
+The Emarsys SDK automatically handles setPushToken for the device and it is recommended to leave this to the SDK. However if your usecase is different from this, you are able to set the pushToken manually, with the the following command, where the `pushToken` is the token itself as a String.
+
+```dart
+Emarsys.setPushToken(pushToken)
+```
+
 ### 4. In-App
 
 #### 4.1 Overlay In-App
@@ -508,12 +498,6 @@ To remove a label from a message, you can use removeTag method.
 > __Important Note:__ Geofencing is disabled on Android devices, that do not have Google Play Services!
 
 Geofence makes it available to trigger certain actions based on the user's location. When the user enters a predefined region (represented by latitude, longitude, and radius) EmarsysSDK fires a customEvent which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
-
-### Currently supported triggers
-The geofence feature has two different trigger types: `ENTER` and `EXIT`.
-* `ENTER` triggers when the user reaches the bounds of the geofence and enters it.
-* `EXIT` triggers when the user reaches the bounds of the geofence and exits it.
-
 > __Note__
 >
 > Based on our experiences so far, the accuracy of geofencing is inconsistent and can be different based on device types and the environment of usage. We recommend adding at least 100m of radius to your geofences, to ensure that the triggers happen. Based on the Android documentation only 100 geofences/app can be used, so please be aware that our current geofencing solution only works well when there are no other geofencing solutions used by the application.
@@ -555,12 +539,6 @@ Emarsys.geofence.iOSRequestAlwaysAuthorization();
 When `initialEnterTriggerEnabled` is `true`, Emarsys SDK will trigger all the affected geofences with Enter type triggers at the moment when the geofence is enabled if the device is already inside that geofence. By default, this value is set to `false`.
 ```dart
     Emarsys.geofence.setInitialEnterTriggerEnabled(<enabled: Boolean>);
-```
-
-#### 6.7 registeredGeofences
-You can access the registered geofences from the device using the registeredGeofences method.
-```dart
-    Future<List<GeofenceModel>> registeredGeofences = Emarsys.geofence.registeredGeofences();
 ```
 
 ### 7. Predict
