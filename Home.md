@@ -214,16 +214,16 @@ void main() {
 ```
 
 ### 1.3 setContact
-After application setup is finished, you can use `setContact` method to identify the user with a `contactFieldId` and a `contactFieldValue`.
+After application setup is finished, you can use `setContact` method to identify the user with a `contactFieldId` and a `contactFieldValue`. Calling this method will create a link between Emarsys and the user identified by the `contactFieldId` and `contactFieldValue` through the SDK, changing this contact from anonymous to identified.
+> __`Note`__
+>
+> Without calling setContact all SDK related events will be linked to an anonymous contact.
 ``` dart
 Emarsys.setContact(<contactFieldId: int>, <contactFieldValue: String>);
 ```
 
 ### 1.4 clearContact
-When the user signs out, the `clearContact` method should be used:
-> __`Note`__
->
-> You only need to call clearContact when you explicitly want to sign out the contact from Emarsys even if the user isn’t logged in into your application.
+Calling this method will end the connection between the currently set contact and Emarsys through the SDK. Calling this method will not remove the contact from Emarsys systems. It will only change the current identified contact to an anonymous one.
 ``` dart
 Emarsys.clearContact();
 ```
