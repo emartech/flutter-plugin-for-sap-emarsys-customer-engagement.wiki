@@ -79,8 +79,9 @@ As this plug-in uses the respective Emarsys iOS and Emarsys Android SDK, their r
 
 ### Android
 * The minimum Android version should be at least API level 24.
-* Requires compileSdkVersion 28 or higher.
+* Requires compileSdkVersion 33 or higher.
 * Emarsys SDK is using AndroidX.
+* Emarsys SDK is using Android Gradle Plugin 8.1.1
 
 ### iOS
 * The iOS target should be iOS 11 or higher.
@@ -176,6 +177,11 @@ Open the `AndroidManifest.xml` and add the following parts in the `application` 
 
 
 #### __iOS__
+
+> __`Known Xcode 15 compatibility issue`__
+>
+> In case you are facing a `Cycle inside Runner` issue during building the iOS version, try to resolve it by moving the `Embed Foundation Extensions` under `Link Binary With Libraries` build phase under the Runner’s Build Phases tab.
+
 Open the iOS app in `XCode` and add the following capabilities to the applications target:
 * Push Notifications
 * Background Modes, with `Background fetch, Remote Notifications, Background processing` enabled
