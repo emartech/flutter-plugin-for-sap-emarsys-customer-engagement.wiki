@@ -91,7 +91,7 @@ As this plug-in uses the respective Emarsys iOS and Emarsys Android SDK, their r
 ### 1.1 Install the Emarsys SDK
 To make the Emarsys SDK available for your project, you have to open the project's `pubspec.yaml` file and add this into the dependencies section:
 ```yml
-emarsys_sdk: ^0.3.0
+emarsys_sdk: ^<latest version>
 ```
 After our SDK as dependency has been added to the `pubspec.yaml`, you have to call `flutter pub get` in the terminal to download the library.
 
@@ -100,6 +100,30 @@ The official `pub.dev` page of the plug-in is available [here](https://pub.dev/p
 ### 1.2 Setup the Emarsys SDK
 To make the SDK usable in your project, you have to do a few initial steps in the native part.
 #### __Android__
+
+Since the Plugin-in uses AGP 8.1+ please remove your package from the AndroidManifest and define the namespace property in the build.gradle as stated in the AGP 8.0 (release notes)[https://developer.android.com/build/releases/past-releases/agp-8-0-0-release-notes#namespace-dsl] instead.
+
+```groovy
+android {
+    namespace 'com.example.yourapp'
+}
+```
+
+It is also necessary to set the JVM version to 17 in the build.gradle please add the following lines inside the android block
+
+```groovy
+android {
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlin {
+        jvmToolchain(17)
+    }
+
+}
+```
 
 Extend from `FlutterFragmentActivity` instead of `FlutterActivity` in the `android/app/.../MainActivity` it is necessary for the SDK, to be able to show In-App and Push to In-App messages
 
