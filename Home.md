@@ -1,5 +1,5 @@
 ## Contents
-- [What is the Emarsys SDK](#what-is-the-emarsyssdk)
+- [What is the SAP Emarsys SDK?](#what-is-the-emarsyssdk)
 - [The Flutter plug-in for SAP Emarsys Customer Engagement](#the-flutter-plug-in-for-sap-emarsys-customer-engagement)
 - [1. First steps](#1-first-steps)
     - [1.1 Install the Emarsys SDK](#11-install-the-emarsys-sdk)
@@ -57,12 +57,8 @@
     - [7.9 trackRecommendationClick](#79-trackrecommendationclick)
 - [8. Data flows in the plugin](#8-data-flows-in-the-plugin)
 
-> __`Note`__
-> 
-> This product is under development and currently it doesn't support all of the native Emarsys SDK features. At the moment it is capable of setting up the Emarsys SDK, handling push messages, displaying in-app messages and supports the interface for getting the current configuration. If you'd like to use this plugin, please start by contacting your Emarsys CSM. 
-
-## What is the Emarsys SDK
-The Emarsys SDK enables you to use Mobile Engage and Predict in a very straightforward way. By incorporating the SDK in your app, we, among others, support you in handling credentials, API calls, tracking of opens and events as well as logins and logouts in the app.
+## What is the SAP Emarsys SDK?
+The SAP Emarsys SDK allows you to integrate Mobile Engage with your mobile application. Once implemented, it manages various critical operations automatically-from handling credentials and API requests to tracking user interactions and authentication flows. Built on open-source principles, our SAP Emarsys SDK delivers complete transparency and addresses privacy considerations upfront.
 
 ## The Flutter plug-in for SAP Emarsys Customer Engagement
 > __`Note`__
@@ -523,8 +519,6 @@ To remove a label from a message, you can use removeTag method.
 
 ### 6. Geofence
 
-> __Note__ The Geofence feature is still in pilot phase, please only use it if you have a pilot service order in place! If you would like to use the feature please contact your CSM @ Emarsys.
->
 > __Important Note:__ Geofencing is disabled on Android devices, that do not have Google Play Services!
 
 Geofence makes it available to trigger certain actions based on the user's location. When the user enters a predefined region (represented by latitude, longitude, and radius) EmarsysSDK fires a customEvent which can trigger an action, for example, a push notification. This requires permission for background locations from the user.
