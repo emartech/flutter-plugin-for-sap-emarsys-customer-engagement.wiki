@@ -1,5 +1,5 @@
 ## Contents
-- [What is the SAP Emarsys SDK?](#what-is-the-emarsyssdk)
+- [What is the SAP Emarsys SDK?](#what-is-the-sap-emarsys-sdk)
 - [The Flutter plug-in for SAP Emarsys Customer Engagement](#the-flutter-plug-in-for-sap-emarsys-customer-engagement)
 - [1. First steps](#1-first-steps)
     - [1.1 Install the Emarsys SDK](#11-install-the-emarsys-sdk)
